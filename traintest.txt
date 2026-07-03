@@ -1,0 +1,62 @@
+from sklearn.model_selection import train_test_split
+
+# Encode the target column
+a["Teacher_Quality"] = le.fit_transform(a["Teacher_Quality"])
+
+# Separate features and target
+X = a.drop("Teacher_Quality", axis=1)
+y = a["Teacher_Quality"]
+
+# Train-Test Split
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+# Display the shapes
+print("X_train Shape:", X_train.shape)
+print("X_test Shape :", X_test.shape)
+print("y_train Shape:", y_train.shape)
+print("y_test Shape :", y_test.shape)
+print("Before SMOTE:")
+print(y_train.value_counts())
+from imblearn.over_sampling import SMOTE
+
+smote = SMOTE(random_state=42)
+
+X_train_smote, y_train_smote = smote.fit_resample(
+    X_train,
+    y_train
+)
+print("\nAfter SMOTE:")
+print(y_train_smote.value_counts())
+model = GradientBoostingClassifier(
+    n_estimators=100,
+    learning_rate=0.1,
+    random_state=42
+)
+model.fit(X_train, y_train)
+from sklearn.ensemble import GradientBoostingClassifier
+
+model = GradientBoostingClassifier(
+    n_estimators=100,
+    learning_rate=0.1,
+    random_state=42
+)
+from sklearn.ensemble import GradientBoostingClassifier
+
+model = GradientBoostingClassifier(
+    n_estimators=100,
+    learning_rate=0.1,
+    random_state=42
+)
+
+model.fit(X_train_smote, y_train_smote)
+
+y_pred = model.predict(X_test)
+from sklearn.metrics import accuracy_score, classification_report
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print(classification_report(y_test, y_pred))
