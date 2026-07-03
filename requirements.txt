@@ -1,2 +1,6 @@
-dnspython==2.8.0
-pymongo==4.16.0
+streamlit
+pandas
+numpy
+scikit-learn
+xgboost
+imbalanced-learn
